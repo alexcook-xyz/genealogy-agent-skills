@@ -1,57 +1,58 @@
-# Multi-Machine Quick-Start Guide for Genealogy AI Agents
+# Genealogy Agent Skills
 
-This repository provides everything needed to bootstrap your multi-agent genealogical research environment on a new computer or across different agent platforms (**Antigravity**, **Claude Code**, **OpenAI Codex**, and **Muse**).
+Agents, skills, and checking scripts for rigorous, citable genealogical research with [Claude Code](https://claude.com/claude-code), built on the
+[Genealogical Proof Standard](https://www.bcgcertification.org/) (GPS). They plan a research question, search records in parallel, log every search
+(including the empty ones), analyze the evidence, have an independent reviewer try to break the conclusion, validate the result, and prepare it for publication.
 
----
+**Status:** pre-release (`[Unreleased]` in [CHANGELOG.md](CHANGELOG.md)). Every script has a self-test, and CI runs them on every pull request.
 
-## 1. Quick Bootstrap on a New Machine
+## Who this is for
+- Family historians and researchers who want a repeatable, auditable method.
+- Academics and archivists who want to check, reuse, or extend the method.
+- Developers who maintain the skills.
 
-Clone this repository and the primary research repository to your user directory:
-
+## Quick start
 ```bash
-# Clone the skills and agent prompts
 git clone https://github.com/alexcook-xyz/genealogy-agent-skills.git
-
-# Clone the Cook lineage research repository
-git clone https://github.com/alexcook-xyz/cook-lineage-research.git
+cd genealogy-agent-skills
+./install.sh --dry-run     # preview the links
+./install.sh               # link skills and agents into ~/.claude (start a new Claude Code session afterwards)
 ```
 
-### Install Global Agent Skills (Antigravity & Claude Code)
+In your research repository (created with `/research-repo-init`), work an issue with:
 
-Copy the included agent skills into your local agent skills directory:
-
-**Windows PowerShell:**
-```powershell
-New-Item -ItemType Directory -Force -Path "$HOME\.agents\skills"
-Copy-Item -Recurse -Force "$HOME\genealogy-agent-skills\skills\*" "$HOME\.agents\skills\"
+```text
+/research-pipeline 12      # GitHub issue 12
 ```
 
-**macOS / Linux:**
-```bash
-mkdir -p ~/.agents/skills
-cp -r ~/genealogy-agent-skills/skills/* ~/.agents/skills/
-```
+[The first-question tutorial](docs/tutorials/first-question.md) walks through one question from start to finish.
 
----
+## What is in the box
+| Part | Where | What it does |
+|---|---|---|
+| Agents | [`agents/`](agents/) | Five specialists, each with a model and effort chosen for its work |
+| Pipeline | [`skills/research-pipeline/`](skills/research-pipeline/) | Runs a question through stages with enforced gates; see [GATES.md](skills/research-pipeline/GATES.md) |
+| Process | `skills/gps-*`, `research-log`, `source-citation`, `evidence-classification`, `conflict-resolution`, `proof-argument`, `person-dedupe`, `confidence-grading` | The GPS steps as skills |
+| Domain | `skills/era-*`, `paleography-translation`, `dna-analysis` | Record types, evidence limits, and privacy by era and kind of evidence |
+| Browser retrieval | [`skills/muse-prompt/`](skills/muse-prompt/) | Linted prompts for a browser agent to fetch records, returned as one zip and unpacked safely |
+| Second readers | [`skills/second-opinion/`](skills/second-opinion/) | An independent model (Gemini, via agy) on a privacy-checked set of files |
+| Repositories | `skills/research-repo-init`, `repo-schema-validate`, `repo-maintenance` | Set up a research repository, validate its data, and keep it public-ready |
+| Publication | [`skills/research-publish/`](skills/research-publish/) | Citable release: exports (GEDCOM 7, CSV, CSL-JSON), finding aid, DOI |
 
-## 2. Included Production Skills
+## Documentation
+- **Tutorials:** [first research question](docs/tutorials/first-question.md)
+- **How-to:** [add or change a skill](docs/how-to/add-or-change-a-skill.md) · [publish a research repository](docs/how-to/publish-a-research-repository.md)
+- **Reference:** [data conventions](CONVENTIONS.md) · [gates](skills/research-pipeline/GATES.md) · [methods and grades](docs/reference/confidence-grades.md) · [skill index](docs/reference/skills.md)
+- **Explanation:** [design and safety](docs/explanation/design.md) · [evidence ceilings by era](docs/explanation/evidence-by-era.md)
 
-- **[`skills/claude-browser/`](skills/claude-browser/)**: Browser automation and web retrieval bridge delegating headless web inspection, screenshots, and DOM navigation to Chrome DevTools.
-- **[`skills/research-issue/`](skills/research-issue/)**: Autonomous `/swarm` coordinator skill designed to claim a GitHub issue, dispatch specialized subagents to primary archives, extract and synthesize evidence, update repo documentation, and close the issue.
-- **[`skills/code-review/`](skills/code-review/)**: Verifies findings, cross-checks against the Genealogical Proof Standard (GPS), and outputs reviews in ASD-STE100 technical English.
-- **[`skills/pr-create-and-review/`](skills/pr-create-and-review/)**: Pull request creation, validation, and merge pipeline with fixed templates and CI verification.
+## Cite this work
+Use GitHub's "Cite this repository" button, or [CITATION.cff](CITATION.cff). A release DOI will be added when the first release is made.
 
----
+## Contributing, support, and conduct
+[CONTRIBUTING.md](CONTRIBUTING.md) · [SUPPORT.md](SUPPORT.md) · [SECURITY.md](SECURITY.md) (report privacy and security problems privately) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
 
-## 3. Platform Prompts & Personas
+## Legacy material
+Earlier prompts, platform installers, and project-specific skills are kept in [`legacy/`](legacy/README.md). They are superseded and not installed.
 
-- **[Antigravity Guide (`platforms/antigravity.md`)](platforms/antigravity.md)**: Native swarm coordination, tool schemas, and local workflow scripts.
-- **[Claude Code Guide (`platforms/claude.md`)](platforms/claude.md)**: 5-tier GPS multi-agent personas and `.claude/skills` integration.
-- **[OpenAI Codex / ChatGPT Guide (`platforms/codex.md`)](platforms/codex.md)**: Codex Python research pipeline setup.
-- **[Muse Guide (`platforms/muse.md`)](platforms/muse.md)**: Muse browser agent setup for FamilySearch, Library of Virginia Chancery, and locked microfilm collections.
-
----
-
-## 4. Re-usable Prompt Packs for Muse Browser Agents
-
-When dispatching web-capable browser agents (like Muse or Claude Browser) to search locked or JavaScript-heavy record repositories, copy and paste the targeted prompts from [`prompts/muse-prompts.md`](prompts/muse-prompts.md).
+## License
+MIT. See [LICENSE](LICENSE). Research content produced with these tools is governed by the license of its own repository.
