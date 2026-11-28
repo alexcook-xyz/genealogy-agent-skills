@@ -39,6 +39,7 @@ conclusion_confidence: proven | probable | possible
 
 ## Rules
 - Write for a skeptical reader who has none of your context.
+- Give full reasoning, not a summary. For each conclusion, state the evidence it rests on, the inference drawn, and why the alternatives were rejected. Do not shorten this for brevity; the output style does not apply to proof text.
 - Distinguish evidence from inference in every paragraph ("The deed names... From this it follows that...").
 - If you cannot write "Research scope" honestly, the search is not exhaustive. Grade `probable` at most.
 - After writing, the orchestrator sends it to `adversarial-reviewer`. Do not review your own proof.

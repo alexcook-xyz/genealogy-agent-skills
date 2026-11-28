@@ -22,6 +22,7 @@ remarriage, two people of the same name, deliberate falsification (age to enlist
 ```
 
 ## Rules
+- Give full reasoning for each resolution: the competing sources, why one is preferred, and what would change the decision. Do not shorten this for brevity.
 - Never ignore a conflict. An unresolved conflict that bears on the question blocks `proven`.
 - Prefer by reasoning, not by counting. Five derivatives of one wrong record are one wrong record.
 - Check calendar issues before calling a date wrong: Julian/Gregorian change, the old English year
