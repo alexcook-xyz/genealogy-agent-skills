@@ -1,6 +1,6 @@
 ---
 name: gps-research-question
-description: Run one genealogical research question (a GitHub issue) end to end under the Genealogical Proof Standard, dispatching the genealogy agents with the right model for each subtask. Use when asked to research an issue, a person, a parentage, or a lineage link in a research repo.
+description: Run one genealogical research question (a GitHub issue) end to end under the Genealogical Proof Standard, dispatching the genealogy agents for each subtask. Use when asked to research an issue, a person, a parentage, or a lineage link in a research repo.
 argument-hint: <issue number or URL>
 ---
 
@@ -29,29 +29,26 @@ Never hardcode a repo name or path. Read `CLAUDE.md` in `RESEARCH_REPO` first. T
 
 To run a question with enforced gates and a resumable state file, use skill `research-pipeline`; this skill is the stage detail it relies on.
 
-## Model routing
+## Agent routing
 
-Each agent sets its own model and effort in its frontmatter. Dispatch the agent that matches the
-subtask instead of doing the subtask in this context. Run the main session on **Opus at high effort**.
+Agents do not choose a model; each runs on the session's model. Each agent sets its own effort and tools in its frontmatter. Dispatch the agent that matches the subtask instead of doing the subtask in this context. Run the main session at **high effort**.
 
-| Subtask | Agent | Model / effort | Why |
+| Subtask | Agent | Effort | Why |
 |---|---|---|---|
-| Plan, judge exhaustiveness, final call | you (`research-lead`) | opus / high | Judgment; errors here waste every later step |
-| Searching record sets, logging hits and misses | `records-searcher` (run several in parallel) | sonnet / medium | High volume, tool-heavy, well-specified |
-| Reading difficult handwriting, foreign or Latin text | `records-searcher` with skill `paleography-translation`, or `evidence-analyst` for hard cases | opus / high | Vision and language accuracy matter most here |
-| Source/information/evidence classification, conflict resolution, proof writing | `evidence-analyst` | opus / high | Reasoning-heavy; the core of the GPS |
-| DNA match triage and cM math | `dna-analyst` | sonnet / medium | Rule-based; escalate unusual cases to you |
-| Trying to break the conclusion | `adversarial-reviewer` | opus / xhigh, fresh context | The quality gate; must not share the analyst's context or framing |
-| Formatting, file moves, index and frontmatter fixes, validator errors | `repo-clerk` | haiku / low | Mechanical; cheap and fast |
+| Plan, judge exhaustiveness, final call | you (`research-lead`) | high | Judgment; errors here waste every later step |
+| Searching record sets, logging hits and misses | `records-searcher` (run several in parallel) | medium | High volume, tool-heavy, well-specified |
+| Reading difficult handwriting, foreign or Latin text | `records-searcher` with skill `paleography-translation`, or `evidence-analyst` for hard cases | high | Vision and language accuracy matter most here |
+| Source/information/evidence classification, conflict resolution, proof writing | `evidence-analyst` | high | Reasoning-heavy; the core of the GPS |
+| DNA match triage and cM math | `dna-analyst` | medium | Rule-based; escalate unusual cases to you |
+| Trying to break the conclusion | `adversarial-reviewer` | xhigh, fresh context | The quality gate; must not share the analyst's context or framing |
+| Formatting, file moves, index and frontmatter fixes, validator errors | `repo-clerk` | low | Mechanical; cheap and fast |
 
-Optional upgrade: if you have access and budget, set `model: fable` on `adversarial-reviewer` only. A
-stronger, independent reviewer is the best use of extra spend. Do not raise effort on searchers or the clerk;
-more effort there costs more without improving results.
+Do not raise effort on searchers or the clerk; more effort there costs more without improving results.
 
 Rules:
 - Give the reviewer the files, never your conclusion or the analyst's reasoning in the prompt.
-- If a sonnet or haiku agent reports low confidence, or the output fails validation twice, redo that
-  subtask with an opus agent.
+- If an agent reports low confidence, or its output fails validation twice, redo that subtask or hand it to
+  `evidence-analyst` at high effort.
 - Keep the team lean: one searcher per record group or jurisdiction, at most four at once.
 
 ## Procedure

@@ -40,8 +40,8 @@ for p in sorted(q for q in (root / "agents").glob("*.md") if q.name != "README.m
         continue
     if d.get("name") != p.stem:
         problems.append(f"{p.relative_to(root)}: name '{d.get('name')}' != file name '{p.stem}'")
-    if d.get("model") not in {"opus", "sonnet", "haiku", "inherit"}:
-        problems.append(f"{p.relative_to(root)}: model '{d.get('model')}' not opus/sonnet/haiku/inherit")
+    if "model" in d:
+        problems.append(f"{p.relative_to(root)}: sets model '{d.get('model')}'; agents must not choose a model (they use the session's model)")
     if d.get("effort") not in {"low", "medium", "high", "xhigh", "max"}:
         problems.append(f"{p.relative_to(root)}: effort '{d.get('effort')}' not low/medium/high/xhigh/max")
     if not d.get("description"):

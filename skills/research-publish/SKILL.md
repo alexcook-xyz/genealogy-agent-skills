@@ -22,9 +22,9 @@ Stop unless `RESEARCH_REPO_STATE=initialized` (`skills-repo`: this is the wrong 
 Work in `$RESEARCH_REPO`. Use `$GH_REPO` for `gh`. Make the scripts available there once:
 `cp <skill-dir>/scripts/build_publication.py "$RESEARCH_REPO/tools/"` (it imports `tools/validate.py`).
 
-## Model and effort
-Run at **opus / high**. The mechanical work is done by the script and needs no model. The privacy audit (step 2) is the
-step that cannot be undone once the repo is public, so do not delegate it to a smaller model.
+## Effort
+Run at **high effort** in this session. The mechanical work is done by the script. The privacy audit (step 2) is the
+step that cannot be undone once the repo is public, so do it here, not in a delegated agent.
 
 ## Procedure
 

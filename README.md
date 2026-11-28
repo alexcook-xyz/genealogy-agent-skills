@@ -68,7 +68,7 @@ Read [the first-question tutorial](docs/tutorials/first-question.md) before your
 ### Research steps (used by the pipeline; you can also call them directly)
 | Skill | Use it to |
 |---|---|
-| `gps-research-question` | Run one question end to end with the right agent and model at each step (the lead's routing table). |
+| `gps-research-question` | Run one question end to end with the right agent at each step (the lead's routing table). |
 | `gps-research-plan` | Write the plan: objective, hypotheses, jurisdictions, record groups, search order. |
 | `research-log` | Log every search you make, including the ones that found nothing. |
 | `source-citation` | Create a source file with an Evidence Explained citation and transcription. |
@@ -100,7 +100,7 @@ Every gate, and who enforces it, is listed in [GATES.md](skills/research-pipelin
 ## What is in the box
 | Part | Where | What it does |
 |---|---|---|
-| Agents | [`agents/`](agents/) | Five specialists, each with a model and effort chosen for its work |
+| Agents | [`agents/`](agents/) | Five specialists, each with an effort level and tools chosen for its work |
 | Pipeline | [`skills/research-pipeline/`](skills/research-pipeline/) | Runs a question through stages with enforced gates; see [GATES.md](skills/research-pipeline/GATES.md) |
 | Process | `skills/gps-*`, `research-log`, `source-citation`, `evidence-classification`, `conflict-resolution`, `proof-argument`, `person-dedupe`, `confidence-grading` | The GPS steps as skills |
 | Domain | `skills/era-*`, `paleography-translation`, `dna-analysis` | Record types, evidence limits, and privacy by era and kind of evidence |

@@ -8,6 +8,7 @@ All notable changes are recorded here. The format follows [Keep a Changelog](htt
 - `browser-retrieval`: retrieves record pages through Claude's built-in browser pane instead of Muse, with sign-in, bot-check, paid-order, and download stops, and a log entry for every page.
 
 ### Changed
+- Agents no longer set a model. They run on the session's model; `check_skills.py` fails if an agent sets `model:`.
 - `research-pipeline` is now an autonomous driver: it chooses each next step from the gate state, runs free and local work without asking, and stops only at four named hard stops (Muse, second-opinion data send, paid or remote requests, outward actions such as comments, merges, and releases).
 
 ### Added

@@ -1,7 +1,6 @@
 ---
 name: evidence-analyst
 description: Classifies sources, information, and evidence; resolves conflicts and same-name problems; updates person files and confidence grades; and writes the proof argument for a genealogical question.
-model: opus
 effort: high
 tools: Read, Write, Edit, Grep, Glob, Bash
 skills:

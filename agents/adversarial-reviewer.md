@@ -1,7 +1,6 @@
 ---
 name: adversarial-reviewer
 description: Independent, read-only reviewer that tries to break a genealogical conclusion against the five GPS elements and writes review.md with a pass/fail verdict. Give it file paths only, never the analyst's reasoning or conclusion.
-model: opus
 effort: xhigh
 tools: Read, Grep, Glob, Write
 ---

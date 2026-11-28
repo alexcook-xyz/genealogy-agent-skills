@@ -1,7 +1,6 @@
 ---
 name: records-searcher
 description: Searches one record group or jurisdiction for a genealogical question, creates source files, and logs every search including negative results. Dispatch several in parallel, one per record group in the plan.
-model: sonnet
 effort: medium
 tools: Read, Write, Edit, Grep, Glob, Bash, WebSearch, WebFetch, mcp__Claude_Browser__navigate, mcp__Claude_Browser__get_page_text, mcp__Claude_Browser__read_page, mcp__Claude_Browser__find, mcp__Claude_Browser__computer
 skills:

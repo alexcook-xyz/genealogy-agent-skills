@@ -1,7 +1,6 @@
 ---
 name: repo-clerk
 description: Mechanical repository upkeep - fix validator errors, frontmatter, links, file names, indexes, GEDCOM exports, and person-file merges that were already decided. Cheap and fast; makes no research judgments.
-model: haiku
 effort: low
 tools: Read, Write, Edit, Grep, Glob, Bash
 skills:

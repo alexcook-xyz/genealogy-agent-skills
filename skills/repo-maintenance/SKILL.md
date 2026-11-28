@@ -21,9 +21,9 @@ repository this team publishes. `<skill-dir>` is the folder this file is in; use
 | Branches | `q/<n>-<slug>` for a research question, `docs/<slug>`, `fix/<slug>`, `chore/<slug>` |
 | Names | lowercase kebab-case for files and folders; IDs `P-` `S-` `Q-` `M-` as in CONVENTIONS.md; no spaces; no `final`, `copy`, `old` |
 
-## Model and effort
-Auditing is a script. Drafting docs and comments: **sonnet / medium**. Mechanical moves and renames: `repo-clerk` (**haiku / low**).
-Anything that decides what becomes public, and every statement about evidence or privacy: **opus / high**.
+## Effort and delegation
+Auditing is a script. Mechanical moves and renames: `repo-clerk` (low effort). Drafting docs and comments: this session at medium effort.
+Anything that decides what becomes public, and every statement about evidence or privacy: this session at high effort.
 
 ## Step 0: find the repo
 ```bash

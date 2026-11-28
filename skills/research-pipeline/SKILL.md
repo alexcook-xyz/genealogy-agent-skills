@@ -10,8 +10,8 @@ You run the whole question. The user starts you once and does not choose the nex
 
 `<skill-dir>` is the folder this file is in. Use absolute paths; each shell command starts fresh.
 
-## 1. Model and effort
-Run on opus / high. Dispatch the agents named in the stage table; do not change their models.
+## 1. Session and effort
+Run the main session at high effort. Dispatch the agents named in the stage table; do not set a model on them. They use the session's model.
 
 ## 1a. Name the session (first step, once per run)
 1. Get the issue title: `gh issue view <n> --repo <owner/repo of RESEARCH_REPO> --json title -q .title`.
@@ -38,7 +38,7 @@ Resume is the same loop. A run that stopped at a hard stop resumes by repeating 
 | 1 plan | Load `gps-research-plan`. Write `plan.md` from the issue: objective, hypotheses (at least one null), record groups with search order, done-when | plan headings present |
 | 2 search | Dispatch `records-searcher` agents in parallel, one per record group in `plan.md`, each with free sources only. Each agent logs every search, including negatives, to `questions/Q-<n>/logs/group-<k>.md`. Merge the logs into `questions/Q-<n>/log.md` with a Result on every entry. For a login-walled source, write a Muse request with `muse-prompt` (do not send it). For a record that needs a paid order, interlibrary loan, or a visit, open a `record-retrieval` issue (`gh issue create`, labels `missing-record` and `remote-request`) and log the entry with Result `needs remote request` | log entries all have a Result |
 | 3 ingest | If any Muse request is `waiting`: hard stop H1. Otherwise ingest any received replies with `muse-prompt` Part B and check each one against the full image | no Muse request waiting or received |
-| 4 analysis | `evidence-analyst` (opus): classify evidence, resolve conflicts, check identity; write `analysis.md` with `## Conflicts` | `analysis.md` has `## Conflicts` |
+| 4 analysis | `evidence-analyst`: classify evidence, resolve conflicts, check identity; write `analysis.md` with `## Conflicts` | `analysis.md` has `## Conflicts` |
 | 5 proof | `evidence-analyst` writes `proof.md` with a `conclusion_confidence`, OR, if the done-when stalled condition holds (section 5, rule R3), sets `status: stalled` and names the settling record | proof with confidence, or stalled with settling record |
 | 6 review | If the proof claims `proven`: `adversarial-reviewer` (fresh context, file paths only). If `plan.md` has `second_opinion: true`: hard stop H2 before any file leaves the machine. Otherwise run the review; a fail goes to stage 4 (max three cycles, then downgrade to `probable` and continue) | `review.md` verdict pass by a non-analyst |
 | 7 validate | `repo-schema-validate`: `python3 <RESEARCH_REPO>/tools/validate.py <RESEARCH_REPO>`; fix with `repo-clerk` until zero errors | zero validator errors |

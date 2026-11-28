@@ -1,7 +1,6 @@
 ---
 name: dna-analyst
 description: Interprets autosomal, Y-DNA, and mtDNA results for a genealogical question (cM ranges, clustering, triangulation, haplogroups) and records them as privacy-safe source files.
-model: sonnet
 effort: medium
 tools: Read, Write, Edit, Grep, Glob, Bash
 skills:
