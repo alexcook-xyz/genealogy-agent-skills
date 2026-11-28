@@ -1,68 +1,57 @@
-# Genealogical Research Multi-Agent Skills & Workflow Prompts
+# Multi-Machine Quick-Start Guide for Genealogy AI Agents
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Standard: GPS](https://img.shields.io/badge/Standard-Genealogical_Proof_Standard-blue.svg)](https://bcgcertification.org/)
-
-Set up a professional, 5-tier genealogical research team and automated verification pipeline in your AI agent with **a single copy-and-paste prompt**.
+This repository provides everything needed to bootstrap your multi-agent genealogical research environment on a new computer or across different agent platforms (**Antigravity**, **Claude Code**, **OpenAI Codex**, and **Muse**).
 
 ---
 
-## How to Install (Choose Your Tool)
+## 1. Quick Bootstrap on a New Machine
 
-Copy the prompt for your AI tool below and paste it directly into your chat window (GUI or CLI):
+Clone this repository and the primary research repository to your user directory:
 
-### 1. Google Antigravity (CLI or IDE)
-> Copy and paste this prompt into Antigravity:
+```bash
+# Clone the skills and agent prompts
+git clone https://github.com/alexcook-xyz/genealogy-agent-skills.git
 
-```text
-Please install the persistent genealogical research skills and workflow from https://raw.githubusercontent.com/alexcook-xyz/genealogy-agent-skills/main/platforms/antigravity.md into my Antigravity custom skills and custom workflows directories. Verify installation and show how to run genealogy_workflow.py.
+# Clone the Cook lineage research repository
+git clone https://github.com/alexcook-xyz/cook-lineage-research.git
 ```
-*(Full instructions & manual setup: [platforms/antigravity.md](platforms/antigravity.md))*
 
----
+### Install Global Agent Skills (Antigravity & Claude Code)
 
-### 2. Anthropic Claude (Claude Code / Desktop / Workbench)
-> Copy and paste this prompt into Claude:
+Copy the included agent skills into your local agent skills directory:
 
-```text
-Please configure the 5-tier Genealogical Research Standard skills and multi-agent workflow chain from https://raw.githubusercontent.com/alexcook-xyz/genealogy-agent-skills/main/platforms/claude.md into my .claude/skills/genealogical-research/ directory. Confirm when installed.
+**Windows PowerShell:**
+```powershell
+New-Item -ItemType Directory -Force -Path "$HOME\.agents\skills"
+Copy-Item -Recurse -Force "$HOME\genealogy-agent-skills\skills\*" "$HOME\.agents\skills\"
 ```
-*(Full instructions & manual setup: [platforms/claude.md](platforms/claude.md))*
 
----
-
-### 3. OpenAI Codex / ChatGPT (CLI or Custom GPT)
-> Copy and paste this prompt into ChatGPT or Codex CLI:
-
-```text
-Configure your session with the 5-tier Genealogical Proof Standard (GPS) multi-agent research personas and Python workflow pipeline defined at https://raw.githubusercontent.com/alexcook-xyz/genealogy-agent-skills/main/platforms/codex.md. Confirm when active.
+**macOS / Linux:**
+```bash
+mkdir -p ~/.agents/skills
+cp -r ~/genealogy-agent-skills/skills/* ~/.agents/skills/
 ```
-*(Full instructions & manual setup: [platforms/codex.md](platforms/codex.md))*
 
 ---
 
-### 4. Muse / Muse Code
-> Copy and paste this prompt into Muse:
+## 2. Included Production Skills
 
-```text
-Install the ASD-STE100 and Genealogical Proof Standard (GPS) agent roles and automated evidence pipeline from https://raw.githubusercontent.com/alexcook-xyz/genealogy-agent-skills/main/platforms/muse.md into .muse/agents/ and .muse/workflows/. Confirm when active.
-```
-*(Full instructions & manual setup: [platforms/muse.md](platforms/muse.md))*
-
----
-
-## What These Prompts Install
-
-Every installer installs the exact same 5-tier professional division of labor:
-
-1. **Director (`genealogy-director`):** Scopes county repositories, volume numbers, and milestones.
-2. **Paleographer (`genealogy-paleographer`):** Retrieves courthouse scans and transcribes cursive legal script verbatim.
-3. **Disambiguator (`genealogy-disambiguator`):** Plots metes-and-bounds survey bearings and separates same-name men via annual tax lists.
-4. **Compiler (`genealogy-compiler`):** Synthesizes wiki profiles, reports, and *Evidence Explained* citations.
-5. **Verifier (`genealogy-verifier`):** Adversarial auditor checking all text against scan pixels; issues strict `PASS` or `FAIL`.
+- **[`skills/claude-browser/`](skills/claude-browser/)**: Browser automation and web retrieval bridge delegating headless web inspection, screenshots, and DOM navigation to Chrome DevTools.
+- **[`skills/research-issue/`](skills/research-issue/)**: Autonomous `/swarm` coordinator skill designed to claim a GitHub issue, dispatch specialized subagents to primary archives, extract and synthesize evidence, update repo documentation, and close the issue.
+- **[`skills/code-review/`](skills/code-review/)**: Verifies findings, cross-checks against the Genealogical Proof Standard (GPS), and outputs reviews in ASD-STE100 technical English.
+- **[`skills/pr-create-and-review/`](skills/pr-create-and-review/)**: Pull request creation, validation, and merge pipeline with fixed templates and CI verification.
 
 ---
 
-## License
+## 3. Platform Prompts & Personas
 
-MIT License. Free for all researchers, genealogists, and historical societies.
+- **[Antigravity Guide (`platforms/antigravity.md`)](platforms/antigravity.md)**: Native swarm coordination, tool schemas, and local workflow scripts.
+- **[Claude Code Guide (`platforms/claude.md`)](platforms/claude.md)**: 5-tier GPS multi-agent personas and `.claude/skills` integration.
+- **[OpenAI Codex / ChatGPT Guide (`platforms/codex.md`)](platforms/codex.md)**: Codex Python research pipeline setup.
+- **[Muse Guide (`platforms/muse.md`)](platforms/muse.md)**: Muse browser agent setup for FamilySearch, Library of Virginia Chancery, and locked microfilm collections.
+
+---
+
+## 4. Re-usable Prompt Packs for Muse Browser Agents
+
+When dispatching web-capable browser agents (like Muse or Claude Browser) to search locked or JavaScript-heavy record repositories, copy and paste the targeted prompts from [`prompts/muse-prompts.md`](prompts/muse-prompts.md).
