@@ -105,7 +105,7 @@ Every gate, and who enforces it, is listed in [GATES.md](skills/research-pipelin
 | Process | `skills/gps-*`, `research-log`, `source-citation`, `evidence-classification`, `conflict-resolution`, `proof-argument`, `person-dedupe`, `confidence-grading` | The GPS steps as skills |
 | Domain | `skills/era-*`, `paleography-translation`, `dna-analysis` | Record types, evidence limits, and privacy by era and kind of evidence |
 | Browser retrieval | [`skills/muse-prompt/`](skills/muse-prompt/) | Linted prompts for a browser agent to fetch records, returned as one zip and unpacked safely |
-| Browser retrieval (built-in pane) | [`skills/browser-retrieval/`](skills/browser-retrieval/) | Reads record pages in Claude's browser pane, with sign-in, paid-order, and download stops |
+| Browser retrieval (built-in pane) | [`skills/browser-retrieval/`](skills/browser-retrieval/) | Reads record pages in Claude's browser pane and downloads needed images or PDFs, with sign-in and paid-order stops |
 | Second readers | [`skills/second-opinion/`](skills/second-opinion/) | An independent model (Gemini, via agy) on a privacy-checked set of files |
 | Repositories | `skills/research-repo-init`, `repo-schema-validate`, `repo-maintenance` | Set up a research repository, validate its data, and keep it public-ready |
 | Publication | [`skills/research-publish/`](skills/research-publish/) | Citable release: exports (GEDCOM 7, CSV, CSL-JSON), finding aid, DOI |

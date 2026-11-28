@@ -1,12 +1,12 @@
 ---
 name: browser-retrieval
-description: Retrieve a record page, index entry, or image for a genealogical question by driving Claude's built-in browser pane, instead of handing a prompt to Muse. Reads pages, logs every step, transcribes from the page, and stops at sign-in walls, bot challenges, paid orders, and downloads. Use whenever a record is online but not in a free text or index that a plain search can reach.
+description: Retrieve a record page, index entry, or image for a genealogical question by driving Claude's built-in browser pane, instead of handing a prompt to Muse. Reads pages, downloads the needed image or PDF, logs every step, transcribes from the page, and stops at sign-in walls, bot challenges, and paid orders. Use whenever a record is online but not in a free text or index that a plain search can reach.
 argument-hint: <question number> <what to retrieve>
 ---
 
 # Browser Retrieval
 
-You drive the built-in browser (the `mcp__Claude_Browser__*` tools) to read records. This replaces the Muse hand-off for every site the pane can open. You read pages and copy what is on them. You do not sign in for the user, create accounts, enter credentials, submit forms that send personal data, or download files.
+You drive the built-in browser (the `mcp__Claude_Browser__*` tools) to read records. This replaces the Muse hand-off for every site the pane can open. You read pages and copy what is on them. You do not sign in for the user, create accounts, enter credentials, or submit forms that send personal data. You download a file when the question needs it (section 2, Downloads).
 
 `<skill-dir>` is the folder this file is in. Use absolute paths.
 
@@ -20,7 +20,12 @@ You drive the built-in browser (the `mcp__Claude_Browser__*` tools) to read reco
 - **Bot checks and CAPTCHAs.** Stop. Log "blocked: bot check on <host>". Do not try to pass it.
 - **Rate limits (HTTP 429, "too many requests").** Stop that host for the rest of the run. Log it.
 - **Paid orders, photocopy or interlibrary-loan requests, subscriptions, and account creation.** Never. Open a `record-retrieval` issue for the user (labels `missing-record` and `remote-request`) and stop short of the order.
-- **Downloads.** Do not download a file, image, or PDF. You may read a page in the pane and zoom into it. A download needs the user's explicit approval for the exact file, recorded in `questions/Q-<n>/pipeline.md` under `download approved:` before you do it.
+- **Downloads.** Download a file when the question needs it to transcribe, check, or cite a record: an image, scan, or PDF of a page the plan names. Rules:
+  1. Only from the site the plan names, and only the one item needed. No whole volumes, no bulk pulls, no scripts that fetch pages.
+  2. Only image, PDF, or plain-text files. Never executables, archives, or unknown file types.
+  3. Stop if the site's terms or the page prohibit downloading, or if the download is behind a paywall or order.
+  4. Before each download, say in chat: the filename, the source URL, and the approximate size. Then save it to `questions/Q-<n>/downloads/` with the source URL and SHA-256 hash in the log entry for that page.
+  5. If the pane cannot save the file, log "download not possible in pane" and move on. Do not work around it with other tools.
 - **Personal data.** Do not enter a living person's details into any search form. Search only with names and dates already in the question.
 - **Pace.** At most one page every few seconds on any host. Stop after 40 page views in a run and log what was not reached.
 
