@@ -1,0 +1,7 @@
+# Raw retrievals (images and screenshots from licensed sites). Never commit these.
+inbox/
+
+# Local noise
+.DS_Store
+*.tmp
+__pycache__/

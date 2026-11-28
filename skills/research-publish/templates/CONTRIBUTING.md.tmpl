@@ -1,0 +1,25 @@
+# Contributing
+
+Corrections and new evidence are welcome, and are held to the same standard as the rest of the repository.
+
+## Report an error or offer evidence
+Open an issue titled `Q: <question>` (use the research question template) with:
+- The person or fact concerned (`people/P-...` and the row in its Facts table)
+- The evidence: a full citation and, if you can, an image or transcription you have the right to share
+- What you think the correct statement is, and how sure you are
+
+Do not paste online trees or other people's compiled work as evidence; cite the underlying records.
+Do not include details of living people or DNA match identities.
+
+## Propose a change
+1. Fork, branch, and make one change per question.
+2. Add a source file in `sources/` for each new record, with a full citation and transcription.
+3. Update the person's Facts table with evidence type, sources, and an honest grade.
+4. Run `python3 tools/validate.py .`. It must pass.
+5. Open a pull request. A conclusion graded `proven` needs a proof argument and an independent review.
+
+## Conventions
+IDs, frontmatter, and confidence grades are defined in [METHODS.md](METHODS.md) and enforced by `tools/validate.py`.
+
+## Conduct
+Be courteous. Disagreement is resolved with evidence.

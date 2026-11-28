@@ -1,0 +1,39 @@
+# Methods
+
+## Standard
+Research follows the Genealogical Proof Standard (Board for Certification of Genealogists): a reasonably exhaustive search; complete,
+accurate source citations; analysis and correlation of the evidence; resolution of conflicting evidence; and a soundly reasoned,
+written conclusion. Citations follow *Evidence Explained* (Elizabeth Shown Mills).
+
+## Evidence classification
+Each source is classed as original, derivative, or authored. Each item of information is primary, secondary, or undetermined. Each
+item of evidence, relative to a research question, is direct, indirect, or negative. Classifications are in `questions/Q-n/analysis.md`.
+
+## Confidence grades
+| Grade | Meaning |
+|---|---|
+| proven | All five GPS elements met, written proof argument, and an independent review with verdict pass |
+| probable | Evidence points one way; no unresolved conflict; search not yet exhaustive or not yet reviewed |
+| possible | Some evidence; alternatives remain open |
+| tradition | Family story, unsourced pedigree, or legendary genealogy with no supporting record |
+| disproven | Evidence contradicts it; kept so it is not re-added |
+
+A line is only as strong as its weakest link. Evidence ceilings by era are described in the `era-*` skills used.
+
+## Workflow
+One GitHub issue per research question. Each question has a plan, a research log (negative searches included), an analysis, and, where a
+conclusion is claimed, a proof argument and an independent review. Changes arrive by pull request; an automated validator
+(`tools/validate.py`) checks structure, citations, links, and privacy rules on every change.
+
+## Use of AI
+{{AI_DISCLOSURE: Describe which models and roles were used, e.g. "Record searching and transcription were assisted by AI agents (Claude, Anthropic); evidence analysis and proof drafting by a separate agent; every proven conclusion was reviewed by an independent agent with no access to the analyst's reasoning. Transcriptions of difficult handwriting are marked with uncertainty. The researcher(s) {{AUTHOR}} reviewed all conclusions."}}
+AI output was never used as evidence. Only cited records were.
+
+## Searches
+Searches, including those that found nothing, are logged in `questions/Q-n/log.md` with search terms, coverage, and results.
+
+## DNA
+{{DNA_STATEMENT: which tests, which companies, how used (corroboration only), and that no match identities are published.}}
+
+## Data formats
+`exports/` holds GEDCOM 7.0, CSV, and CSL-JSON. They are generated from the Markdown files by `tools/build_publication.py` and omit living people.

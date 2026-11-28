@@ -1,0 +1,45 @@
+# {{TITLE}}
+
+{{ONE_SENTENCE_SCOPE}}
+
+[![DOI](https://zenodo.org/badge/DOI/{{DOI_OR_REMOVE_THIS_LINE_UNTIL_FIRST_RELEASE}}.svg)](https://doi.org/{{DOI_OR_REMOVE_THIS_LINE_UNTIL_FIRST_RELEASE}})
+License: {{LICENSE_NAME}} · Version: see [CHANGELOG.md](CHANGELOG.md)
+
+## Abstract
+{{ABSTRACT: two to four sentences: the families or people studied, place, period, what has been established, what has not.}}
+
+## Status
+| | |
+|---|---|
+| People published | {{N_PEOPLE}} ({{N_PROVEN}} proven, {{N_PROBABLE}} probable, {{N_OTHER}} other) |
+| Sources cited | {{N_SOURCES}} |
+| Research questions | {{N_RESOLVED}} resolved, {{N_STALLED}} stalled, {{N_OPEN}} open |
+| Period and places | {{PERIOD_AND_PLACES}} |
+| Last updated | {{DATE}} |
+
+Details are in the generated finding aid, [INDEX.md](INDEX.md).
+
+## What is established, and where the evidence stops
+{{SUMMARY_OF_LINES: for each main line, the earliest proven ancestor, the weakest link, and the point where it becomes tradition. Be specific.}}
+
+## How to use this repository
+- **Browse:** [INDEX.md](INDEX.md) lists every question and person. Each person file (`people/`) has a facts table with sources and grades.
+- **Verify:** each fact links to a source file (`sources/`) with a full *Evidence Explained* citation and transcription.
+  Each question folder (`questions/Q-n/`) holds the plan, the research log (including negative searches), the analysis, the proof argument,
+  and the independent review.
+- **Reuse data:** `exports/` has GEDCOM 7.0, CSV, and CSL-JSON (for Zotero and other reference managers). They are generated and omit living people.
+
+## Method
+Genealogical Proof Standard; see [METHODS.md](METHODS.md) for the grading scale and for how AI agents were used and reviewed.
+
+## Cite this work
+Use GitHub's "Cite this repository" button (from [CITATION.cff](CITATION.cff)), or:
+
+> {{CITATION_STRING}}
+
+## Corrections and contributions
+New evidence and corrections are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+Privacy, rights, and sensitive-content policy: [ETHICS.md](ETHICS.md).
+
+## Limitations
+{{LIMITATIONS: record losses, unsearched repositories, DNA coverage, anything a reader should know before relying on this.}}
