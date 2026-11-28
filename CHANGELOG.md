@@ -4,6 +4,9 @@ All notable changes are recorded here. The format follows [Keep a Changelog](htt
 
 ## [Unreleased]
 
+### Changed
+- `research-pipeline` is now an autonomous driver: it chooses each next step from the gate state, runs free and local work without asking, and stops only at four named hard stops (Muse, second-opinion data send, paid or remote requests, outward actions such as comments, merges, and releases).
+
 ### Added
 - A lean research team for Claude Code built on the Genealogical Proof Standard: five agents (`records-searcher`, `evidence-analyst`, `adversarial-reviewer`, `dna-analyst`, `repo-clerk`) with a model and effort chosen for each task.
 - Process skills: `research-pipeline` (stages with enforced gates), `gps-research-question`, `gps-research-plan`, `research-log`, `source-citation`, `evidence-classification`, `conflict-resolution`, `proof-argument`, `person-dedupe`, `confidence-grading`.
