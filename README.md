@@ -27,6 +27,27 @@ In your research repository (created with `/research-repo-init`), work an issue 
 
 [The first-question tutorial](docs/tutorials/first-question.md) walks through one question from start to finish.
 
+## Install prompt
+
+Paste this into Claude Code in any folder. It installs the skills from this repository for every session and reports what it did.
+
+```text
+Install the genealogy agent skills from https://github.com/alexcook-xyz/genealogy-agent-skills.
+1. If ~/genealogy-agent-skills does not exist, clone it there. If it exists, run git -C ~/genealogy-agent-skills pull --ff-only.
+2. Run ~/genealogy-agent-skills/install.sh --dry-run and show me the output.
+3. If the dry run looks right, run ~/genealogy-agent-skills/install.sh.
+4. Run python3 ~/genealogy-agent-skills/.github/scripts/check_skills.py and confirm 0 problems.
+5. Tell me to start a new Claude Code session, and list the skills now available.
+Do not change any file outside ~/.claude and ~/genealogy-agent-skills.
+```
+
+Or install by hand:
+
+```bash
+git clone https://github.com/alexcook-xyz/genealogy-agent-skills.git ~/genealogy-agent-skills
+cd ~/genealogy-agent-skills && ./install.sh
+```
+
 ## How to use the skills
 
 Start Claude Code in the folder of the repository you are working in, then type the command. Skills named below run in any session after `./install.sh`.
