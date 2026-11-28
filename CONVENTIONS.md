@@ -26,6 +26,9 @@ tools/validate.py       copy of the validator
 tools/build_publication.py   copy of the export builder and release-readiness check
 ```
 
+**Folder aliases.** Existing repos may use other folder names. `pipeline_check.py` accepts these by default: `people` = `people/` or `wiki/people/`; `sources` = `sources/` or `evidence/`; `questions` = `questions/` or `research/questions/`. To use other names, add `research-layout.json` at the repo root, e.g. `{"people": ["wiki/people"]}`. Custom paths are checked first. A question tracked as a GitHub issue instead of a folder passes the repo gate with a warning.
+
+
 Publication files (`README.md`, `LICENSE`, `CITATION.cff`, `METHODS.md`, `ETHICS.md`, `CONTRIBUTING.md`,
 `CHANGELOG.md`, `media/RIGHTS.md`) are created by the `research-publish` skill.
 

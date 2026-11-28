@@ -49,18 +49,53 @@ def has_heading(text: str, name: str) -> bool:
     return bool(re.search(rf"^#{{1,3}}\s*{re.escape(name)}\b", text, re.M | re.I))
 
 
+# Folder aliases: each logical folder may live at any of these paths. The first one that exists wins.
+# A repo can override or extend them with research-layout.json at its root, e.g. {"people": ["wiki/people"]}.
+DEFAULT_ALIASES = {
+    "people": ["people", "wiki/people"],
+    "sources": ["sources", "evidence"],
+    "questions": ["questions", "research/questions"],
+}
+
+
+def load_aliases(repo: Path) -> dict:
+    aliases = {k: list(v) for k, v in DEFAULT_ALIASES.items()}
+    cfg = repo / "research-layout.json"
+    if cfg.is_file():
+        for k, v in json.loads(cfg.read_text(encoding="utf-8")).items():
+            aliases[k] = ([v] if isinstance(v, str) else list(v)) + [a for a in aliases.get(k, []) if a not in ([v] if isinstance(v, str) else v)]
+    return aliases
+
+
+def resolve(repo: Path, key: str, aliases: dict | None = None) -> Path | None:
+    """Return the first existing folder for a logical name, or None."""
+    for rel in (aliases or load_aliases(repo))[key]:
+        if (repo / rel).is_dir():
+            return repo / rel
+    return None
+
+
 def evaluate(repo: Path, q: str, through: int = 9) -> list[Gate]:
     g: list[Gate] = []
-    qdir = repo / "questions" / q
+    aliases = load_aliases(repo)
+    qroot = resolve(repo, "questions", aliases) or repo / aliases["questions"][0]
+    qdir = qroot / q
 
     # 0 repo
     is_skills = (repo / ".claude-plugin" / "plugin.json").is_file() and (repo / "CONVENTIONS.md").is_file() and (repo / "skills").is_dir()
-    init = all((repo / d).is_dir() for d in ("people", "sources", "questions"))
-    g.append(Gate(0, "research repo", init and not is_skills and qdir.is_dir(),
-                  "skills repo: research data never goes here" if is_skills else
-                  "not an initialized research repo (run research-repo-init)" if not init else
-                  f"{q} has no folder under questions/" if not qdir.is_dir() else "initialized; question folder exists"))
-    if through < 1 or not qdir.is_dir():
+    init = all(resolve(repo, k, aliases) is not None for k in ("people", "sources"))
+    if is_skills:
+        g.append(Gate(0, "research repo", False, "skills repo: research data never goes here"))
+    elif not init:
+        g.append(Gate(0, "research repo", False, "not an initialized research repo (run research-repo-init)"))
+    elif not qdir.is_dir():
+        # Questions may be tracked as GitHub issues instead of folders; not a failure, but say so.
+        g.append(Gate(0, "research repo", True, f"initialized; {q} has no folder under {qroot.relative_to(repo)}/ (tracked elsewhere, e.g. a GitHub issue)", warn=True))
+    else:
+        g.append(Gate(0, "research repo", True, "initialized; question folder exists"))
+    if not qdir.is_dir():
+        return g
+    if through < 1:
         return g
 
     # 1 plan
@@ -273,7 +308,15 @@ def self_test() -> int:
     ok("plan-only repo passes stages 0 and 1", not failing(evaluate(r, "Q-1", 1)))
     ok("plan-only repo fails the search gate", "search log" in failing(evaluate(r, "Q-1", 2)))
     ok("full good repo passes every gate", not failing(evaluate(full(), "Q-1", 9)))
-    ok("a missing question folder fails the repo gate", "research repo" in failing(evaluate(r, "Q-9", 9)))
+    ok("a missing question folder is a warning, not a failure, when the repo is initialized", not failing(evaluate(r, "Q-9", 9)) and any(x.warn for x in evaluate(r, "Q-9", 9) if x.stage == 0))
+    # folder aliases: wiki/people + evidence + research/questions count as an initialized layout
+    ra = repo({})
+    for d in ("wiki/people", "evidence", "research/questions/Q-9"):
+        (ra / d).mkdir(parents=True, exist_ok=True)
+    ok("aliased folders (wiki/people, evidence, research/questions) pass the init check", not any(x.stage == 0 and not x.ok for x in evaluate(ra, "Q-9", 0)))
+    rb = repo({"research-layout.json": '{"people": ["wiki/people"]}'})
+    (rb / "wiki/people").mkdir(parents=True, exist_ok=True); (rb / "sources").mkdir(exist_ok=True)
+    ok("research-layout.json overrides and extends aliases", resolve(rb, "people") == rb / "wiki/people" and resolve(rb, "sources") == rb / "sources")
 
     sk = Path(tempfile.mkdtemp(prefix="gps-skills-"))
     for rel in (".claude-plugin/plugin.json", "CONVENTIONS.md", "skills/x/SKILL.md", "people/.k", "sources/.k", "questions/Q-1/plan.md"):
