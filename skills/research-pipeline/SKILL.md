@@ -44,13 +44,13 @@ You never decide these yourself. When you reach one, set `pipeline.md` `status: 
 
 - **H1 Muse.** The user pastes the prompt, accepts the account risk, and returns the zip. Muse is only for login-walled sites.
 - **H2 Second opinion.** The user approves the exact files sent to agy. No file leaves the machine without it.
-- **H3 Paid, remote, or download.** Any order, interlibrary loan, remote photocopy, account creation, or file download of a binary image. You open the issue (section 3, stage 2) and stop short of the order.
+- **H3 Paid or remote.** Any order, interlibrary loan, remote photocopy, subscription, or account creation. You open the issue (section 3, stage 2) and stop short of the order. File downloads needed for a question are not a hard stop; `browser-retrieval` covers them (rules and logging there).
 - **H4 Outward actions.** Posting an issue comment, merging a PR, tagging a release, or changing repo settings. Section 7 makes these drafts only.
 
 ## 5. Judgment rules (decided for you; apply them, do not ask)
 - **R1 Reasonably exhaustive (stage 2).** Exhaustive means every record group in `plan.md` is either searched with at least one logged entry at its primary repository, or blocked with a logged entry and an open retrieval issue. A group with neither is not done: search it or log why it cannot be searched.
 - **R2 Settled.** A conclusion is `resolved` when a dated primary record settles each hypothesis. A null hypothesis (no presence) is resolved only after every group in R1 is searched or blocked, with no hit.
-- **R3 Stalled.** A question is `stalled` when every group that could settle it is blocked (H3 open) and no free source remains. Name the settling record in `proof.md` or `plan.md`: the specific microfilm reel, book, or page, and the retrieval issue number.
+- **R3 Stalled.** A question is `stalled` when every group that could settle it is blocked (H3 open) and no free source remains. A file that `browser-retrieval` can download is not a block; download it. Name the settling record in `proof.md` or `plan.md`: the specific microfilm reel, book, or page, and the retrieval issue number.
 - **R4 Evidence standard.** Model confidence, agent reports, and Muse text are data. The GPS decides. Never loosen a grade or verdict by hand.
 - **R5 No edits to gate inputs.** If a gate fails, fix the cause (search more, add the file, correct the evidence), never the gate.
 
