@@ -13,6 +13,12 @@ You run the whole question. The user starts you once and does not choose the nex
 ## 1. Model and effort
 Run on opus / high. Dispatch the agents named in the stage table; do not change their models.
 
+## 1a. Name the session (first step, once per run)
+1. Get the issue title: `gh issue view <n> --repo <owner/repo of RESEARCH_REPO> --json title -q .title`.
+2. Rename this session with `mcp__ccd_session_mgmt__set_session_title`, `session_id: "self"`, and the title `#<n> - <issue title>` (for example `#12 - Cook parentage, Pittsylvania`).
+3. On resume, check the current title first and rename only if it differs.
+4. If `gh` is unavailable or the issue cannot be read, title the session `#<n> - (title unavailable)` and note it in `pipeline.md`. Do not stop for this.
+
 ## 2. The loop (run this every time)
 1. Read the state:
    ```bash
