@@ -27,6 +27,55 @@ In your research repository (created with `/research-repo-init`), work an issue 
 
 [The first-question tutorial](docs/tutorials/first-question.md) walks through one question from start to finish.
 
+## How to use the skills
+
+Start Claude Code in the folder of the repository you are working in, then type the command. Skills named below run in any session after `./install.sh`.
+
+### Start here: work one GitHub issue
+| Command | What it does |
+|---|---|
+| `/research-pipeline 12` | Runs research issue 12 through every stage, with gates. Use `/research-pipeline 12 resume` to continue after a pause. |
+
+Read [the first-question tutorial](docs/tutorials/first-question.md) before your first run.
+
+### Set up
+| Skill | Use it to |
+|---|---|
+| `research-repo-init` | Create a new research repository with the standard folders, templates, validator and CI. Run once per repository. |
+| `repo-maintenance` | Audit a repository for public readiness, fill in community files and labels, and draft issue and PR comments. |
+
+### Research steps (used by the pipeline; you can also call them directly)
+| Skill | Use it to |
+|---|---|
+| `gps-research-question` | Run one question end to end with the right agent and model at each step (the lead's routing table). |
+| `gps-research-plan` | Write the plan: objective, hypotheses, jurisdictions, record groups, search order. |
+| `research-log` | Log every search you make, including the ones that found nothing. |
+| `source-citation` | Create a source file with an Evidence Explained citation and transcription. |
+| `paleography-translation` | Transcribe and translate handwriting and foreign-language records, marking uncertainty. |
+| `evidence-classification` | Classify each source and item of evidence (original or derivative; primary or secondary; direct, indirect or negative). |
+| `conflict-resolution` | Write a reasoned resolution when two sources disagree. |
+| `person-dedupe` | Decide whether records refer to the same person, and separate people who share a name. |
+| `proof-argument` | Write the proof statement, summary or argument for a conclusion. |
+| `confidence-grading` | Assign or change grades: proven, probable, possible, tradition, disproven. |
+| `dna-analysis` | Interpret DNA matches and haplogroups without exposing any match's identity. |
+| `era-modern`, `era-early-modern`, `era-medieval`, `era-ancient` | Look up record types and evidence limits for the period you are researching. |
+
+### Browser and second-reader tools
+| Skill | Use it to |
+|---|---|
+| `muse-prompt` | Write a linted prompt for the Muse browser agent to fetch records (Ancestry, FamilySearch, Find a Grave and others). Muse returns one zip, which you give back with "ingest M-1". |
+| `second-opinion` | Send selected files to a Gemini model (through agy) for an independent review, second reading of handwriting, or triage. You approve the file list first. |
+
+### Check and publish
+| Skill | Use it to |
+|---|---|
+| `repo-schema-validate` | Check research data: frontmatter, IDs, citations, grades, links and privacy. Run before every commit. |
+| `research-pipeline` | Check the gates for one question, with `--record` to log them. |
+| `research-publish` | Prepare a research repository for release: exports (GEDCOM 7, CSV, CSL-JSON), finding aid, citation file, DOI. |
+| `knowledge-capture` | Turn reusable lessons from a question into a reviewed pull request to this skills repository. |
+
+Every gate, and who enforces it, is listed in [GATES.md](skills/research-pipeline/GATES.md). Full skill index: [docs/reference/skills.md](docs/reference/skills.md).
+
 ## What is in the box
 | Part | Where | What it does |
 |---|---|---|
