@@ -1,5 +1,8 @@
 # Targeted Muse Browser Agent Prompts for Genealogical Archives
 
+> For new retrievals, use the `muse-prompt` skill. It writes a request with the standard safety rules, an exact route, a fixed reply
+> format, and a linter check, and it ingests Muse's reply into the research repo. The prompts below are older, unlinted patterns.
+
 Use these copy-and-paste prompts when instructing Muse (or any browser-enabled AI agent) to navigate complex digital archives, handle logins, or extract unindexed courthouse records.
 
 ---
