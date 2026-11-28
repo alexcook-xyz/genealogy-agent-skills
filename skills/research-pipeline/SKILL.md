@@ -75,6 +75,7 @@ Give one short report, using the exit state:
 - the PR link if one was opened.
 
 ## Rules
+- Before stage 0, update the skills repo to its latest `main`: `git -C <skills repo root> pull --ff-only`. If the pull fails (local changes, diverged history), stop and report it; never reset, stash, or discard local changes to force it.
 - Always rename the session to `#<n> - <issue title>` at the start of the run, before any other stage, and again if the issue title changes.
 - Never ask the user to choose the next step. Choose it from section 2 and do it.
 - Never skip, reorder, or mark a stage done without its gate run and recorded.
