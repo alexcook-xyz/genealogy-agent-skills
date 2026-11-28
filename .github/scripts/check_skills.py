@@ -33,7 +33,7 @@ for p in sorted((root / "skills").glob("*/SKILL.md")):
     if d.get("name") and d["name"] != folder:
         problems.append(f"{p.relative_to(root)}: name '{d['name']}' != folder '{folder}'")
 
-for p in sorted((root / "agents").glob("*.md")):
+for p in sorted(q for q in (root / "agents").glob("*.md") if q.name != "README.md"):
     d = fm(p)
     if d is None:
         problems.append(f"{p.relative_to(root)}: no frontmatter")
