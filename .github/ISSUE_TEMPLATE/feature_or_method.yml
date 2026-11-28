@@ -1,0 +1,32 @@
+name: Skill or improvement
+description: A new skill, a new era or region reference, or a better method.
+labels: ["enhancement", "status:needs-triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The research problem
+      description: What researchers can't do today, or do badly. Name the record type, place, or period if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Which skill, script, or reference this touches, and what it would do.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence it works
+      description: A published method, an archive's documented practice, or a worked example. Links are welcome; do not paste personal data.
+  - type: checkboxes
+    id: gps
+    attributes:
+      label: Checks
+      options:
+        - label: The change keeps the evidence standard (no unverified fact becomes proven; AI output is never a source)
+          required: true
+        - label: The change keeps the privacy rules (no living people, DNA identities, or licensed images)
+          required: true

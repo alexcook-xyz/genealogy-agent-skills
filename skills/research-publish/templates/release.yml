@@ -1,0 +1,29 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate
+        run: python3 tools/validate.py .
+      - name: Rebuild exports
+        run: python3 tools/build_publication.py
+      - name: Readiness check
+        run: python3 tools/build_publication.py --check
+      - name: Package exports
+        run: zip -r exports-${{ github.ref_name }}.zip exports INDEX.md CITATION.cff LICENSE
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${{ github.ref_name }}" "exports-${{ github.ref_name }}.zip" --title "${{ github.ref_name }}" --notes-file CHANGELOG.md

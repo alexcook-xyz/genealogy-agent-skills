@@ -1,0 +1,29 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Re-run every self-test
+        run: |
+          python3 skills/repo-schema-validate/scripts/validate.py --self-test
+          python3 skills/muse-prompt/scripts/lint_prompt.py --self-test
+          python3 skills/research-pipeline/scripts/pipeline_check.py --self-test
+          python3 skills/repo-maintenance/scripts/repo_audit.py --self-test
+      - name: Create release with the skills archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tar -czf "genealogy-agent-skills-${GITHUB_REF_NAME}.tar.gz" --exclude=.git --exclude=inbox skills agents tools CONVENTIONS.md install.sh LICENSE
+          gh release create "$GITHUB_REF_NAME" "genealogy-agent-skills-${GITHUB_REF_NAME}.tar.gz" --title "$GITHUB_REF_NAME" --notes-file CHANGELOG.md

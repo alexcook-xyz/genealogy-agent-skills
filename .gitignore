@@ -1,0 +1,13 @@
+# Raw retrievals (images and screenshots from licensed sites). Never commit these.
+inbox/
+
+# Local noise
+.DS_Store
+*.tmp
+__pycache__/
+
+# Generated and local
+inbox/
+__pycache__/
+*.pyc
+.claude/settings.local.json

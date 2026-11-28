@@ -1,0 +1,10 @@
+# Each line is a pattern followed by the GitHub users or teams who must review changes to it.
+# Later patterns take precedence.
+*                           @alexcook-xyz
+/.github/                   @alexcook-xyz
+/skills/*/scripts/          @alexcook-xyz
+/skills/research-pipeline/  @alexcook-xyz
+/agents/                    @alexcook-xyz
+LICENSE                     @alexcook-xyz
+SECURITY.md                 @alexcook-xyz
+CONVENTIONS.md              @alexcook-xyz
