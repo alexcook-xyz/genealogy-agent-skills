@@ -1,0 +1,31 @@
+name: selftest
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validator:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validator self-test
+        run: python3 skills/repo-schema-validate/scripts/validate.py --self-test
+      - name: Publication builder self-test
+        run: python3 skills/research-publish/scripts/build_publication.py --self-test
+      - name: Muse prompt linter self-test
+        run: python3 skills/muse-prompt/scripts/lint_prompt.py --self-test
+      - name: Muse zip ingest self-test
+        run: python3 skills/muse-prompt/scripts/ingest_zip.py --self-test
+      - name: Pipeline gate self-test
+        run: python3 skills/research-pipeline/scripts/pipeline_check.py --self-test
+      - name: Repo audit self-test
+        run: python3 skills/repo-maintenance/scripts/repo_audit.py --self-test
+      - name: agy wrapper self-test
+        run: python3 skills/second-opinion/scripts/agy_run.py --self-test
+      - name: Skill and agent frontmatter
+        run: python3 .github/scripts/check_skills.py

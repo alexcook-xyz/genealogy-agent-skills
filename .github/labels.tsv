@@ -1,0 +1,19 @@
+research-question	1d76db	A specific, answerable genealogical question
+correction	d93f0b	A reported error with evidence
+new-evidence	0e8a16	New records bearing on an existing conclusion
+status:open	ededed	Work not started
+status:in-progress	fbca04	Being researched
+status:stalled	e4e669	Evidence exhausted; a named record would settle it
+status:needs-review	fbca04	Waiting for independent review
+era:modern	c2e0c6	1900 to now
+era:early-modern	bfd4f2	1500 to 1900
+era:medieval	d4c5f9	800 to 1500
+era:ancient	f9d0c4	Before 800 and deep ancestry
+area:data	5319e7	Data files, exports, validation
+area:docs	0075ca	Documentation
+area:tooling	bfdadc	Scripts, CI, automation
+privacy	b60205	Involves living people, DNA, or sensitive content; handle privately
+good first issue	7057ff	Suitable for a new contributor
+help wanted	008672	Outside help welcome
+wontfix	ffffff	Declined, with a reason in the comments
+duplicate	cfd3d7	Already covered by another issue

@@ -1,0 +1,10 @@
+{
+  "name": "genealogy",
+  "version": "0.1.0",
+  "description": "GPS-based genealogical research team for Claude Code: agents, process skills, era skills, a knowledge-capture loop, and a repository validator.",
+  "author": {
+    "name": "alexcook-xyz"
+  },
+  "repository": "https://github.com/alexcook-xyz/genealogy-agent-skills",
+  "keywords": ["genealogy", "gps", "family-history", "research"]
+}

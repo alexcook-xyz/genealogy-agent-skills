@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use these skills in your research workflow, please cite them as below."
+type: software
+title: "Genealogy Agent Skills"
+abstract: "Agents, skills, and checking scripts for rigorous, citable genealogical research with Claude Code, built on the Genealogical Proof Standard: planning, parallel record searching, browser retrieval with safety gates, evidence analysis, adversarial review, validation, and publication."
+authors:
+  - name: "alexcook-xyz"
+repository-code: "https://github.com/alexcook-xyz/genealogy-agent-skills"
+url: "https://github.com/alexcook-xyz/genealogy-agent-skills"
+license: MIT
+version: "unreleased"
+date-released: "2026-11-27"
+keywords:
+  - genealogy
+  - family history
+  - genealogical proof standard
+  - research workflow
+  - claude code
+  - agent skills

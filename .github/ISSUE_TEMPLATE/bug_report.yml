@@ -1,0 +1,36 @@
+name: Bug report
+description: Something in a skill, script, gate, or document is wrong or unclear.
+labels: ["bug", "status:needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not paste personal details, DNA data, or credentials. If the problem involves a privacy or security risk, use the Security tab instead."
+  - type: input
+    id: component
+    attributes:
+      label: Skill, script, or document
+      placeholder: "muse-prompt/scripts/lint_prompt.py"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Run ...\n2. See ..."
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: Output of `git rev-parse --short HEAD` in the repository.
+  - type: dropdown
+    id: env
+    attributes:
+      label: Environment
+      options: [Claude Code (CLI), Claude Code (desktop app), Other]

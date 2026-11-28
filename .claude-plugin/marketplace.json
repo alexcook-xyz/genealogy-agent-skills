@@ -1,0 +1,13 @@
+{
+  "name": "genealogy-agent-skills",
+  "owner": {
+    "name": "alexcook-xyz"
+  },
+  "plugins": [
+    {
+      "name": "genealogy",
+      "source": "./",
+      "description": "GPS-based genealogical research team: agents, skills, knowledge capture, and repository validator."
+    }
+  ]
+}
